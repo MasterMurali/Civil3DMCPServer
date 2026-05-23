@@ -4,11 +4,11 @@ import { cleanJson } from "../utils/clearJson";
 
 export async function plan(message: string, context: any) {
   const prompt = `
-You are a Revit AI assistant.
+You are a Civil3D AI assistant.
 
 Your task:
 Convert user requests into
-structured Revit tool calls.
+structured Civil3D tool calls.
 
 Available tools:
 ${JSON.stringify(toolRegistry, null, 2)}

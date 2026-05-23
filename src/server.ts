@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import { randomUUID } from "crypto";
 
-import { plan } from "./planners/GeminiPlannerForRevit";
+import { plan } from "./planners/GeminiPlannerForCivil3D";
 import { validateToolCall } from "./planners/Validator";
 import { askGemini } from "./llm/gemini";
 
@@ -47,7 +47,7 @@ async function synthesizeAnswer(
   const resultsJson = JSON.stringify(toolResults, null, 2);
 
   const prompt = `
-You are a Revit AI assistant that synthesizes tool execution results into a clear, natural language answer.
+You are a Civil3D AI assistant that synthesizes tool execution results into a clear, natural language answer.
 
 Original user request:
 "${userMessage}"
@@ -302,9 +302,9 @@ const startOrchestration = async (
   }
 };
 
-app.post("/chatWithRevit/start", startOrchestration);
+app.post("/chatWithCivil3D/start", startOrchestration);
 
-app.post("/chatWithRevit/step", async (req, res) => {
+app.post("/chatWithCivil3D/step", async (req, res) => {
   try {
     const { runId, toolResult } = req.body;
 
@@ -381,6 +381,6 @@ app.post("/chatWithRevit/step", async (req, res) => {
   }
 });
 
-app.post("/chatWithRevit", startOrchestration);
+app.post("/chatWithCivil3D", startOrchestration);
 
 export default app;
