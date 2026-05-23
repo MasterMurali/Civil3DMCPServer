@@ -1,25 +1,25 @@
-import { getActiveDocumentTool } from "./definitions/getActiveDocument";
-import { getSelectedObjectsTool } from "./definitions/getSelectedObjects";
-import { getSurfacesTool } from "./definitions/getSurfaces";
-import { getSurfaceDetailsTool } from "./definitions/getSurfaceDetails";
-import { getAlignmentsTool } from "./definitions/getAlignments";
-import { getAlignmentDetailsTool } from "./definitions/getAlignmentDetails";
-import { getProfilesTool } from "./definitions/getProfiles";
-import { getPipeNetworksTool } from "./definitions/getPipeNetworks";
-import { getCorridorsTool } from "./definitions/getCorridors";
-import { getDrawingInfoTool } from "./definitions/getDrawingInfo";
-import { getLayersTool } from "./definitions/getLayers";
+import { countElementsTool } from "./definitions/countElement";
+import { elementCountByCategoryTool } from "./definitions/elementCountByCategory";
+import { findElementsByParameterTool } from "./definitions/findElementsByParameter";
+import { getActiveViewTool } from "./definitions/getActiveView";
+import { getCategoriesTool } from "./definitions/getCategories";
+import { getElementParametersTool } from "./definitions/getElementParameters";
+import { getElementsInActiveViewTool } from "./definitions/getElementsInActiveView";
+import { getFamiliesTool } from "./definitions/getFamilies";
+import { getLevelsTool } from "./definitions/getLevels";
+import { getSelectedElementsTool } from "./definitions/getSelectedElements";
+import { getViewsTool } from "./definitions/getViews";
 
 export const toolRegistry: Record<string, any> = {
-  get_active_document: getActiveDocumentTool,
-  get_selected_objects: getSelectedObjectsTool,
-  get_surfaces: getSurfacesTool,
-  get_surface_details: getSurfaceDetailsTool,
-  get_alignments: getAlignmentsTool,
-  get_alignment_details: getAlignmentDetailsTool,
-  get_profiles: getProfilesTool,
-  get_pipe_networks: getPipeNetworksTool,
-  get_corridors: getCorridorsTool,
-  get_drawing_info: getDrawingInfoTool,
-  get_layers: getLayersTool,
+  count_elements: countElementsTool,
+  element_count_by_category: elementCountByCategoryTool,
+  find_elements_by_parameter: findElementsByParameterTool,
+  get_active_view: getActiveViewTool,
+  get_categories: getCategoriesTool,
+  get_element_parameters: getElementParametersTool,
+  get_elements_in_active_view: getElementsInActiveViewTool,
+  get_families: getFamiliesTool,
+  get_levels: getLevelsTool,
+  get_selected_elements: getSelectedElementsTool,
+  get_views: getViewsTool,
 };
